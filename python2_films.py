@@ -17,6 +17,9 @@ from PyQt5.QtWidgets import (
 app = QApplication([])
 window = QWidget()
 
+window.resize(800,500)
+window.setWindowTitle('Фильмы')
+
 description_field = QTextEdit()
 
 film_list = QListWidget()
@@ -52,6 +55,59 @@ list_btn_line2.addWidget(del_genre_btn)
 list_line.addWidget(search_btn)
 
 window.setLayout(main_line)
+
+window.setStyleSheet("""
+    QWidget {
+        background-color: #f8f9fa;
+        color: #1f2937;
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 20px;
+    }
+
+    QTextEdit, QListWidget, QLineEdit {
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        padding: 6px 8px;
+        selection-background-color: #dbeafe;
+        selection-color: #111827;
+    }
+
+    QTextEdit:focus, QListWidget:focus, QLineEdit:focus {
+        border: 1px solid #9ca3af;
+    }
+
+    QListWidget::item {
+        padding: 5px 6px;
+        border-radius: 4px;
+    }
+
+    QListWidget::item:hover {
+        background-color: #f3f4f6;
+    }
+
+    QListWidget::item:selected {
+        background-color: #e5e7eb;
+        color: #111827;
+    }
+
+    QPushButton {
+        background-color: #ffffff;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        padding: 6px 10px;
+        color: #1f2937;
+    }
+
+    QPushButton:hover {
+        background-color: #f3f4f6;
+        border-color: #9ca3af;
+    }
+
+    QPushButton:pressed {
+        background-color: #e5e7eb;
+    }
+""")
 
 # Запуск приложения
 window.show()
