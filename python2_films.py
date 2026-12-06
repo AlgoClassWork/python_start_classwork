@@ -1,3 +1,4 @@
+import json
 import os
 import PyQt5
 # Чтобы работал PyQt5
@@ -109,6 +110,34 @@ window.setStyleSheet("""
     }
 """)
 
+# Функционал приложения
+def update_film():
+    file = open('films.json', 'w', encoding='utf-8')
+    json.dump(films, file, ensure_ascii=False)
+
+def show_film():
+    film = film_list.selectedItems()[0].text()
+    description_field.setText(films[film]['описание'])
+    genre_list.clear()
+    genre_list.addItems(films[film]['жанры'])
+
+def add_film():
+    film, ok = QInputDialog().getText(window, 'Добавить фильм', 'Название фильма:')
+    if film:
+        films[film] = {'описание':'', 'жанры':[]}
+        film_list.addItem(film)
+        update_film()
+
+
+# Подписки на события
+film_list.itemClicked.connect(show_film)
+add_film_btn.clicked.connect(add_film)
+
 # Запуск приложения
+file = open('films.json', 'r', encoding='utf-8')
+films = json.load(file)
+
+film_list.addItems(films)
+
 window.show()
 app.exec()
