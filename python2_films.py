@@ -134,10 +134,22 @@ def update_description():
         films[film]['описание'] = description_field.toPlainText()
         update_film()
 
+def del_film():
+    if film_list.selectedItems():
+        film = film_list.selectedItems()[0].text()
+        del films[film]
+        film_list.clear()
+        genre_list.clear()
+        description_field.clear()
+        film_list.addItems(films)
+        update_film()
+
 # Подписки на события
 film_list.itemClicked.connect(show_film)
 add_film_btn.clicked.connect(add_film)
+del_film_btn.clicked.connect(del_film)
 description_field.textChanged.connect(update_description)
+
 
 # Запуск приложения
 file = open('films.json', 'r', encoding='utf-8')
