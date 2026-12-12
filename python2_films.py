@@ -144,12 +144,21 @@ def del_film():
         film_list.addItems(films)
         update_film()
 
+def add_genre():
+    if film_list.selectedItems():
+        film = film_list.selectedItems()[0].text()
+        genre = search_field.text()
+        if genre:
+            films[film]['жанры'].append(genre)
+            genre_list.addItem(genre)
+            update_film()
+
 # Подписки на события
 film_list.itemClicked.connect(show_film)
 add_film_btn.clicked.connect(add_film)
 del_film_btn.clicked.connect(del_film)
 description_field.textChanged.connect(update_description)
-
+add_genre_btn.clicked.connect(add_genre)
 
 # Запуск приложения
 file = open('films.json', 'r', encoding='utf-8')
