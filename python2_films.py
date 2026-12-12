@@ -128,10 +128,16 @@ def add_film():
         film_list.addItem(film)
         update_film()
 
+def update_description():
+    if film_list.selectedItems():
+        film = film_list.selectedItems()[0].text()
+        films[film]['описание'] = description_field.toPlainText()
+        update_film()
 
 # Подписки на события
 film_list.itemClicked.connect(show_film)
 add_film_btn.clicked.connect(add_film)
+description_field.textChanged.connect(update_description)
 
 # Запуск приложения
 file = open('films.json', 'r', encoding='utf-8')
