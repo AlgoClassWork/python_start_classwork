@@ -163,6 +163,31 @@ def del_genre():
         genre_list.addItems(films[film]['жанры'])
         update_film()
 
+def search():
+    genre = search_field.text()
+    if search_btn.text() == 'Поиск':
+        filtred_films = {}
+
+        for film in films:
+            if genre in films[film]['жанры']:
+                filtred_films[film] = films[film]
+
+        film_list.clear()
+        genre_list.clear()
+        description_field.clear()
+        search_field.clear()
+
+        film_list.addItems(filtred_films)
+        search_btn.setText('Сброс')
+    else:
+        film_list.clear()
+        genre_list.clear()
+        description_field.clear()
+        search_field.clear()
+        film_list.addItems(films)
+        search_btn.setText('Поиск')
+
+
 # Подписки на события
 film_list.itemClicked.connect(show_film)
 add_film_btn.clicked.connect(add_film)
@@ -170,6 +195,7 @@ del_film_btn.clicked.connect(del_film)
 description_field.textChanged.connect(update_description)
 add_genre_btn.clicked.connect(add_genre)
 del_genre_btn.clicked.connect(del_genre)
+search_btn.clicked.connect(search)
 
 # Запуск приложения
 file = open('films.json', 'r', encoding='utf-8')
