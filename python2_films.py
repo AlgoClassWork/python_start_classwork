@@ -151,7 +151,17 @@ def add_genre():
         if genre:
             films[film]['жанры'].append(genre)
             genre_list.addItem(genre)
+            search_field.clear()
             update_film()
+
+def del_genre():
+    if film_list.selectedItems() and genre_list.selectedItems():
+        film = film_list.selectedItems()[0].text()
+        genre = genre_list.selectedItems()[0].text()
+        films[film]['жанры'].remove(genre)
+        genre_list.clear()
+        genre_list.addItems(films[film]['жанры'])
+        update_film()
 
 # Подписки на события
 film_list.itemClicked.connect(show_film)
@@ -159,6 +169,7 @@ add_film_btn.clicked.connect(add_film)
 del_film_btn.clicked.connect(del_film)
 description_field.textChanged.connect(update_description)
 add_genre_btn.clicked.connect(add_genre)
+del_genre_btn.clicked.connect(del_genre)
 
 # Запуск приложения
 file = open('films.json', 'r', encoding='utf-8')
